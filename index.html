@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body bgcolor="gray" onkeypress="carFunction(event)"> <!--body n background gray onkeypress event ashiglaj tovch daragdah ued carFunction function duudana-->
+    <style>
+      body {  /*body-g center hiine*/
+        margin: 0 auto;
+      }
+      .zamBack {/*zam background*/
+        width: 100%;
+        height: 500px;
+        background-image: url("zam.jpg");
+      }
+      img {/*car zuragnuud*/
+        width: 200px;
+        position: absolute;
+      }/*car zuragnuudin position absolute*/
+      #car1 {/*car1 zuragnii position*/
+        left: 0px;
+        top: 95px;
+      }
+      #car2 {/*car2 zuragnii position*/
+        left: 0px;
+        top: 210px;
+      }
+    </style>
+    <div class="zamBack"> 
+      <img src="car1.png" id="car1" style="left: 0px;">
+      <img src="car2.png" id="car2" style="left: 0px;">
+    </div>
+    <script>
+      let car1 = document.getElementById("car1");/*car1 zurag*/
+      let car2 = document.getElementById("car2");/*car2 zurag*/
+      let cgo1 = 0;
+      let cgo2 = 0;/*car1, car2 zuragnuudin zereglel*/
+      function carFunction(event) {
+        //1350
+        let key = event.key;/*key gedeg event-iin key property ashiglaj daragdsan tovchiig oloh*/
+        if (key == "r") {/*r tovchiig darval*/
+          cgo1 += 50;/*car1 zurag 50px urgun shiljine*/
+          car1.style.left = cgo1 + "px";/*car1 zuragnii left style property-g shinechlene*/
+        } else if (key == "y") {/*y tovchiig darval*/
+          cgo2 += 50;/*car2 zurag 50px urgun shiljine*/
+          car2.style.left = cgo2 + "px";/*car2 zuragnii left style property-g shinechlene*/
+        }
+        if (cgo1 > 1350) {/*car1 zurag 1350px hureh ued*/
+          win();/*win function duudana*/
+          alert("Шар машин хожлоо");/*alert haruulna*/
+        } else if (cgo2 > 1350) {/*car2 zurag 1350px hureh ued*/
+          win();/*win function duudana*/
+          alert("Улаан машин хожлоо");/*alert haruulna*/
+        }
+        function win() {/*win function*/
+          cgo1 = 0;/*car1 zuragnii zereglel 0 bolno*/
+          cgo2 = 0;/*car2 zuragnii zereglel 0 bolno*/
+          car1.style.left = "0px";/*car1 zuragnii left style property 0 bolno*/
+          car2.style.left = "0px";/*car2 zuragnii left style property 0 bolno*/
+        }
+      }
+    </script>
+ 
+</body>
+</html>
